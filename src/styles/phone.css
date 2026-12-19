@@ -192,7 +192,7 @@
 .view .paper img {
   margin-bottom: 10px;
 }
-/* random walker */
+/* Random Walker: drawing on top, the main controls first */
 .view .walk {
   flex-direction: column-reverse;
   height: auto;
@@ -251,34 +251,31 @@
 .view .chart select {
   height: 32px;
 }
-.view .plot canvas {
-  touch-action: none;
-}
-.view .walk aside > :nth-child(5) {
+.view .walk [data-at="walker"] {
   order: 1;
 }
-.view .walk aside > :nth-child(6) {
+.view .walk [data-at="steps"] {
   order: 2;
 }
-.view .walk aside > :nth-child(7) {
+.view .walk [data-at="go"] {
   order: 3;
 }
-.view .walk aside > :nth-child(10) {
+.view .walk [data-at="stats"] {
   order: 4;
 }
-.view .walk aside > :nth-child(1) {
+.view .walk [data-at="name"] {
   order: 5;
 }
-.view .walk aside > :nth-child(2) {
+.view .walk [data-at="type"] {
   order: 6;
 }
-.view .walk aside > :nth-child(3) {
+.view .walk [data-at="create"] {
   order: 7;
 }
-.view .walk aside > :nth-child(9) {
+.view .walk [data-at="wall"] {
   order: 8;
 }
-/* emoji model */
+/* Emoji model */
 .view .rate {
   padding: 14px 16px 20px;
   gap: 13px;
@@ -316,7 +313,7 @@
   height: 46px;
   font-size: 29px;
 }
-/* about */
+/* About */
 .bio {
   padding: 22px 18px 26px;
   background: var(--win);
