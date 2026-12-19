@@ -1,0 +1,29 @@
+# Copy this file to add a project. Files starting with _ never appear on the site.
+# The file name becomes the project's link: my-project.yaml opens at maxaltman.com/#my-project
+# If a line's text contains ": " or starts with a symbol, put it in "quotes".
+
+name: My Project
+type: website # website, web app, picture or report
+link: https://example.com # where the blue button goes
+about: One line about the project.
+
+# Everything below is optional. Remove the # to use a line.
+
+# order: 6 # position on the desktop. Projects without one go last, by name
+# note: The sentence in the colored strip. Each type has its own default.
+# icon: ./images/my-project.png # a square picture. The corners are rounded for you
+# button: Open full site # text of the blue button
+# source: https://github.com/misterem/my-project # adds "View source"
+# video: https://youtu.be/example # adds "Watch the video"
+# folder: Websites # folder in Finder. Each type has its own default
+
+# For "web app" and "picture":
+# picture: ./images/my-project-screenshot.png # needed for these two types
+
+# For "web app":
+# run: https://example.com/app # adds "Run it here", which loads this address
+
+# For "report":
+# pages: # needed for this type. One picture per page, in order
+#   - ./images/my-report-1.jpg
+#   - ./images/my-report-2.jpg

@@ -1,0 +1,20 @@
+name: Emoji Analysis
+order: 5
+type: report
+demo: emoji-model
+link: /emoji.pdf
+about: How people use emojis in tweets and movie reviews.
+note: This is a small demo of one part of a larger research project.
+icon: ./images/emoji-analysis.svg
+source: https://github.com/misterem/Emoji-Data-Project
+pages:
+  - ./images/emoji-report-1.jpg
+  - ./images/emoji-report-2.jpg
+  - ./images/emoji-report-3.jpg
+  - ./images/emoji-report-4.jpg
+  - ./images/emoji-report-5.jpg
+  - ./images/emoji-report-6.jpg
+  - ./images/emoji-report-7.jpg
+  - ./images/emoji-report-8.jpg
+  - ./images/emoji-report-9.jpg
+  - ./images/emoji-report-10.jpg

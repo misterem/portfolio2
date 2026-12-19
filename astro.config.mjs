@@ -17,4 +17,6 @@ export default defineConfig({
   integrations: [react(), sitemap()],
   adapter: netlify(),
   output: 'server',
+  // The toolbar would sit on top of the Dock.
+  devToolbar: { enabled: false },
 });

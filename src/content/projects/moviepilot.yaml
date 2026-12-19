@@ -1,0 +1,7 @@
+name: MoviePilot
+order: 1
+type: website
+link: https://movies.maxaltman.com
+about: Predicts how much you'll like a movie from ten you've rated.
+note: This is the real website in a small window. Open the full site to sign in and save ratings.
+icon: ./images/moviepilot.svg

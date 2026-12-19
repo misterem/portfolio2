@@ -5,7 +5,8 @@
     "**/*"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    "checks"
   ],
   "compilerOptions": {
     "types": ["astro/client"],
@@ -16,6 +17,9 @@
       ],
       "@layouts/*": [
         "src/layouts/*"
+      ],
+      "@lib/*": [
+        "src/lib/*"
       ],
       "@icons/*": [
         "src/icons/*"

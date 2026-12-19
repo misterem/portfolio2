@@ -1,0 +1,9 @@
+name: Income Sankey
+order: 3
+type: web app
+link: https://incomestatement.streamlit.app
+run: https://incomestatement.streamlit.app/?embed=true
+about: Turns a public company's income statement into an interactive diagram.
+icon: ./images/income-sankey.svg
+picture: ./images/income-sankey.jpg
+source: https://github.com/misterem/Sankey

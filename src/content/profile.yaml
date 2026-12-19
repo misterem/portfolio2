@@ -1,0 +1,54 @@
+name: Max Altman
+headline: Computer science student
+location: Jerusalem
+photo: ./images/max.jpg
+email: MaxMosheAltman@gmail.com
+
+links:
+  - text: LinkedIn
+    href: https://linkedin.com/in/max-moshe-altman
+  - text: GitHub
+    href: https://github.com/misterem
+
+# The short facts in the About Max window
+about:
+  - label: University
+    value: Hebrew University of Jerusalem
+  - label: Graduating
+    value: "2027"
+  - label: Background
+    value: Network administration and automations
+  - label: Languages
+    value: English and Hebrew
+
+experience:
+  - title: Automation Developer
+    place: Embody
+    dates: June to August 2026
+    points:
+      - Built automations and workflows that cut manual data entry for a small business.
+  - title: IT & Network Administrator
+    place: IDF
+    dates: July 2020 to August 2022
+    points:
+      - Managed over 400 Active Directory users and computers.
+      - Brigade Commander Award for Excellence, 2022
+
+education:
+  - place: The Hebrew University of Jerusalem
+    points:
+      - BSc in Computer Science, expected 2027
+      - Mobileye scholarship for reservists
+
+skills:
+  - label: Languages
+    value: Python, Java, C, C++, SQL
+  - label: Tools
+    value: Git, AI tools, Excel
+  - label: Networks
+    value: Active Directory, network infrastructure
+
+# To replace the résumé, replace both files
+resume:
+  file: /resume.pdf
+  picture: ./images/resume.jpg

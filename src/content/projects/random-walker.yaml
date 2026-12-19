@@ -1,0 +1,10 @@
+name: Random Walker
+order: 4
+type: picture
+demo: random-walker
+link: https://github.com/misterem/RandomWalker
+button: Get the full app
+about: Visualizes random walks. This preview runs the original Python code.
+note: This is a smaller version of a desktop app. The full app adds portals, saved seeds and averages.
+icon: ./images/random-walker.svg
+video: https://youtu.be/8Y-_j7cnulA
