@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import documentIcon from "../../assets/icons/document.svg?url";
+import type { Profile } from "../../lib/content";
+import { linkIcon } from "../../lib/links";
+import type { Project } from "../../lib/projects";
+import AppIcon from "../shared/AppIcon.astro";
+
+interface Props {
+  profile: Profile;
+  projects: Project[];
+}
+
+const { profile, projects } = Astro.props;
+const links = [...profile.links, { text: "Email", href: `mailto:${profile.email}` }];
+---
+
+<main id="phone-home">
+  <div id="phone-scroll">
+    <button id="phone-card" data-open="about">
+      <Image src={profile.photo} width={246} height={246} alt="" loading="eager" />
+      <span>
+        <b>{profile.name}</b>
+        <span>{profile.headline}</span>
+        <em>Experience and contact</em>
+      </span>
+    </button>
+    <div id="phone-icons">
+      {
+        projects.map((p) => (
+          <button class="app" data-open={p.id}>
+            <AppIcon icon={p.icon} />
+            <span>{p.name}</span>
+          </button>
+        ))
+      }
+      <button class="app" data-open="resume">
+        <AppIcon icon={documentIcon} tile={false} />
+        <span>Résumé</span>
+      </button>
+    </div>
+  </div>
+  <nav id="phone-dock" aria-label="Links">
+    {
+      links.map(({ text, href }) => (
+        <a
+          href={href}
+          aria-label={text}
+          {...(href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener" })}
+        >
+          <AppIcon icon={linkIcon(href)} />
+        </a>
+      ))
+    }
+  </nav>
+</main>

@@ -1,0 +1,65 @@
+---
+// A simple page with everything on it, for visitors with scripts turned off.
+import type { Profile } from "../../lib/content";
+import type { Project } from "../../lib/projects";
+
+interface Props {
+  profile: Profile;
+  projects: Project[];
+}
+
+const { profile, projects } = Astro.props;
+---
+
+<div id="plain">
+  <h1>{profile.name}</h1>
+  <p>{profile.headline} in {profile.location}</p>
+  <p>
+    <a href={`mailto:${profile.email}`}>Email</a>
+    {profile.links.map(({ text, href }) => <a href={href}>{text}</a>)}
+    <a href={profile.resume.file}>Résumé</a>
+  </p>
+  <h2>Projects</h2>
+  <ul>
+    {
+      projects.map((p) => (
+        <li>
+          <a href={p.link}>{p.name}</a>: {p.about}
+        </li>
+      ))
+    }
+  </ul>
+  <h2>Experience</h2>
+  {
+    profile.experience.map((job) => (
+      <>
+        <h3>
+          {job.title}, {job.place}
+        </h3>
+        <p>{job.dates}</p>
+        <ul>
+          {job.points.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+  <h2>Education</h2>
+  {
+    profile.education.map((school) => (
+      <>
+        <h3>{school.place}</h3>
+        <ul>
+          {school.points.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+  <h2>Skills</h2>
+  <ul>
+    {profile.skills.map(({ label, value }) => <li>{label}: {value}</li>)}
+  </ul>
+</div>

@@ -1,0 +1,26 @@
+---
+import documentIcon from "../../assets/icons/document.svg?url";
+import type { Project } from "../../lib/projects";
+import AppIcon from "../shared/AppIcon.astro";
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div id="desktop-icons">
+  {
+    projects.map((p) => (
+      <button class="ic" data-open={p.id}>
+        <AppIcon icon={p.icon} alias />
+        <span>{p.name}</span>
+      </button>
+    ))
+  }
+  <button class="ic" data-open="resume">
+    <AppIcon icon={documentIcon} tile={false} />
+    <span>Résumé.pdf</span>
+  </button>
+</div>

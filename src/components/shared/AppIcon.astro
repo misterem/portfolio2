@@ -1,0 +1,30 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import generic from "../../assets/icons/generic.svg?url";
+
+interface Props {
+  /** A picture, or the address of one. Without it, a generic app icon. */
+  icon?: ImageMetadata | string;
+  /** Cut to the shape of a Mac app icon. Off for folders and documents. */
+  tile?: boolean;
+  /** Show the small arrow that marks a shortcut. */
+  alias?: boolean;
+}
+
+const { icon, tile = true, alias = false } = Astro.props;
+
+let src = generic;
+if (typeof icon === "string") src = icon;
+else if (icon?.format === "svg") src = icon.src;
+else if (icon)
+  src = (
+    await getImage({ src: icon, width: 192, height: 192, fit: "cover" })
+  ).src;
+---
+
+<span class:list={["art", { alias }]}
+  ><span class:list={[tile ? "tile" : "shape"]}
+    ><img src={src} alt="" width="64" height="64" draggable="false" /></span
+  ></span
+>

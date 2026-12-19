@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import type { Profile } from "../../lib/content";
+
+interface Props {
+  profile: Profile;
+  firstName: string;
+}
+
+const { profile, firstName } = Astro.props;
+---
+
+<template id="view-about-phone" data-name={`About ${firstName}`}>
+  <div class="stage">
+    <div class="bio">
+      <div class="top">
+        <Image src={profile.photo} width={336} height={336} alt={profile.name} loading="eager" />
+        <h2>{profile.name}</h2>
+        <p>{profile.headline} in {profile.location}</p>
+      </div>
+      <div class="grp">
+        <a href={`mailto:${profile.email}`}>Email {firstName}</a>
+        {
+          profile.links.map(({ text, href }) => (
+            <a href={href} target="_blank" rel="noopener">
+              {text}
+            </a>
+          ))
+        }
+        <button data-open="resume">Résumé</button>
+      </div>
+      <h3>Experience</h3>
+      <div class="grp">
+        {
+          profile.experience.map((job) => (
+            <div>
+              <b>
+                {job.title}, {job.place}
+              </b>
+              <p>{job.dates}</p>
+              {job.points.map((point) => (
+                <p>{point}</p>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+      <h3>Education</h3>
+      <div class="grp">
+        {
+          profile.education.map((school) => (
+            <div>
+              <b>{school.place}</b>
+              {school.points.map((point) => (
+                <p>{point}</p>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+      <h3>Skills</h3>
+      <div class="grp">
+        {
+          profile.skills.map(({ label, value }) => (
+            <div>
+              <b>{label}</b>
+              <p>{value}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</template>

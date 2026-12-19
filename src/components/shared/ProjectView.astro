@@ -1,0 +1,118 @@
+---
+import { getImage, Image } from "astro:assets";
+import type { Project } from "../../lib/projects";
+import WindowButtons from "../desktop/WindowButtons.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { id, name, type, link, about, note, button, live, demo, pages } = project;
+
+const inBrowser = type === "website" || type === "web app";
+const label = !live ? "Preview" : type === "report" ? "Full report" : "Live site";
+const pageImages = await Promise.all(
+  pages.map((src) => getImage({ src, width: 1300 })),
+);
+---
+
+<template
+  id={`view-${id}`}
+  data-name={name}
+  data-app={project.appName}
+  data-type={type}
+  data-demo={demo}
+  data-project
+>
+  <header class="tb">
+    <WindowButtons />
+    {
+      inBrowser ? (
+        <div class="url">
+          <svg viewBox="0 0 10 12" aria-hidden="true">
+            <rect y="5" width="10" height="7" rx="1.5" fill="currentColor" />
+            <path
+              d="M2.5 5V3.5a2.5 2.5 0 0 1 5 0V5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+            />
+          </svg>
+          {link.replace(/^https:\/\/|\/$/g, "")}
+        </div>
+      ) : (
+        <div class="name">
+          <b>{name}</b>
+          <small>{project.subtitle}</small>
+        </div>
+      )
+    }
+    {
+      demo && pages.length > 0 && (
+        <div class="seg" role="tablist" aria-label={name}>
+          <button role="tab" aria-selected="true" data-tab="demo">
+            Try the model
+          </button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-tab="pages">
+            Read the report
+          </button>
+        </div>
+      )
+    }
+    <a class="go" href={link} target="_blank" rel="noopener">{button}</a>
+  </header>
+  <div class:list={["strip", { live }]} role="note">
+    <b>{label}</b><span>{note}</span>
+  </div>
+  <div
+    class:list={["stage", { web: type === "website" }]}
+    data-src={type === "website" ? link : undefined}
+  >
+    {
+      !demo && project.picture && (
+        <Image
+          src={project.picture}
+          width={1600}
+          alt={`Screenshot of ${name}`}
+          loading="eager"
+        />
+      )
+    }
+  </div>
+  {
+    pageImages.length > 0 && (
+      <template data-pages={pageImages.length}>
+        {pageImages.map((image, i) => (
+          <img
+            src={image.src}
+            width={image.attributes.width}
+            height={image.attributes.height}
+            loading="lazy"
+            alt={`Report page ${i + 1}`}
+          />
+        ))}
+      </template>
+    )
+  }
+  <footer class="foot">
+    <div><b>{name}</b><p>{about}</p></div>
+    <span class="actions">
+      {project.run && <button class="pb" data-run={project.run}>Run it here</button>}
+      {
+        project.video && (
+          <a class="pb" href={project.video} target="_blank" rel="noopener">
+            Watch <span class="wide-only">the </span>video
+          </a>
+        )
+      }
+      {
+        project.source && (
+          <a class="pb" href={project.source} target="_blank" rel="noopener">
+            View source
+          </a>
+        )
+      }
+    </span>
+  </footer>
+</template>

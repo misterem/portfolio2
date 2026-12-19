@@ -1,0 +1,70 @@
+---
+import { SITE_CONFIG } from "@config";
+import { getProfile } from "@lib/content";
+import "../styles/tokens.css";
+import "../styles/project-view.css";
+import "../styles/desktop.css";
+import "../styles/phone.css";
+
+const { title, description, lang, author, socialImage } = SITE_CONFIG;
+const profile = await getProfile();
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL(socialImage, Astro.site).href;
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: author,
+  url: canonicalURL,
+  image: shareImage,
+  jobTitle: profile.headline,
+  description,
+  sameAs: profile.links.map((link) => link.href),
+};
+---
+
+<!doctype html>
+<html lang={lang} data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="author" content={author} />
+    <meta name="viewport" content="width=device-width, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/max.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={shareImage} />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={shareImage} />
+
+    <link rel="canonical" href={canonicalURL} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
+    <script is:inline>
+      // Runs before the page is drawn, so dark mode never flashes.
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let saved = null;
+        try {
+          saved = localStorage.getItem("mode");
+        } catch {}
+        const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.mode = saved ?? (dark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>

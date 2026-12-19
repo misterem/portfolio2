@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import type { Profile } from "../../lib/content";
+import WindowButtons from "./WindowButtons.astro";
+
+interface Props {
+  profile: Profile;
+  firstName: string;
+}
+
+const { profile, firstName } = Astro.props;
+---
+
+<template id="view-about" data-name={`About ${firstName}`} data-app={`About ${firstName}`}>
+  <header class="tb slim"><WindowButtons /></header>
+  <div class="about">
+    <Image src={profile.photo} width={264} height={264} alt={profile.name} loading="eager" />
+    <h2>{profile.name}</h2>
+    <p>{profile.headline}</p>
+    <dl>
+      {
+        profile.about.map(({ label, value }) => (
+          <>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </>
+        ))
+      }
+    </dl>
+    <button class="pb" data-open="finder">See my projects</button>
+  </div>
+</template>

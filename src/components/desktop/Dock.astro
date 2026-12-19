@@ -1,0 +1,35 @@
+---
+import folderIcon from "../../assets/icons/folder.svg?url";
+import type { Profile } from "../../lib/content";
+import { linkIcon } from "../../lib/links";
+import AppIcon from "../shared/AppIcon.astro";
+
+interface Props {
+  profile: Profile;
+  firstName: string;
+}
+
+const { profile, firstName } = Astro.props;
+const mail = `mailto:${profile.email}`;
+---
+
+<nav id="dock" aria-label="Dock">
+  <button class="dk" data-open="finder" aria-label="All projects">
+    <AppIcon icon={folderIcon} tile={false} /><span class="tip">All projects</span>
+  </button>
+  <button class="dk" data-open="about" aria-label={`About ${firstName}`}>
+    <AppIcon icon={profile.photo} /><span class="tip">About {firstName}</span>
+  </button>
+  <hr />
+  {
+    profile.links.map(({ text, href }) => (
+      <a class="dk" href={href} target="_blank" rel="noopener" aria-label={text}>
+        <AppIcon icon={linkIcon(href)} />
+        <span class="tip">{text}</span>
+      </a>
+    ))
+  }
+  <a class="dk" href={mail} aria-label="Email">
+    <AppIcon icon={linkIcon(mail)} /><span class="tip">Email</span>
+  </a>
+</nav>

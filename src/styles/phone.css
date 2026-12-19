@@ -1,0 +1,383 @@
+/* The phone layout. */
+#phone-home {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s,
+    filter 0.3s;
+}
+#phone-home.back {
+  transform: scale(0.94);
+  filter: brightness(0.7);
+}
+#phone-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px 12px;
+  scrollbar-width: none;
+}
+#phone-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 15px;
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(30px) saturate(1.7);
+  margin-bottom: 22px;
+}
+#phone-card img {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+#phone-card b {
+  display: block;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+#phone-card span span {
+  display: block;
+  color: var(--soft);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+#phone-card em {
+  font-style: normal;
+  display: block;
+  color: var(--link);
+  font-weight: 500;
+  margin-top: 5px;
+}
+#phone-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 4px;
+}
+#phone-icons .app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  min-width: 0;
+}
+#phone-icons .app .art {
+  width: 68px;
+  height: 68px;
+}
+#phone-icons .app:active .art {
+  filter: brightness(0.75);
+}
+#phone-dock {
+  flex: none;
+  margin: 0 12px 12px;
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-evenly;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(30px) saturate(1.7);
+}
+#phone-dock .art {
+  width: 66px;
+  height: 66px;
+}
+.view {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  background: var(--content);
+  color: var(--ink);
+}
+.nav {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 50px;
+  padding: 0 8px;
+  background: var(--win);
+}
+.nav b {
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nav button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 44px;
+  padding: 0 8px;
+  color: var(--link);
+  font-size: 17px;
+  justify-self: start;
+}
+.nav svg {
+  height: 19px;
+}
+.view .strip {
+  align-items: flex-start;
+  padding: 9px 14px 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  gap: 10px;
+}
+.view .strip b {
+  font-size: 13px;
+}
+.view .seg {
+  margin: 10px 14px;
+  flex: none;
+}
+.view .seg button {
+  flex: 1;
+  text-align: center;
+  padding: 7px 4px;
+  font-size: 14px;
+}
+.view .stage {
+  border-top: 0;
+  -webkit-overflow-scrolling: touch;
+}
+.act {
+  flex: none;
+  display: flex;
+  gap: 9px;
+  padding: 10px 14px 12px;
+  background: var(--win);
+  border-top: 1px solid var(--line);
+}
+.act a,
+.act button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-align: center;
+}
+.act .go {
+  flex: 1.5;
+  background: var(--blue);
+  color: #fff;
+  padding: 0 8px;
+}
+.say {
+  padding: 16px 18px;
+  color: var(--soft);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.view .paper {
+  padding: 10px;
+}
+.view .paper img {
+  margin-bottom: 10px;
+}
+/* random walker */
+.view .walk {
+  flex-direction: column-reverse;
+  height: auto;
+  min-height: 100%;
+}
+.view .walk .plot {
+  flex: 1 0 260px;
+}
+.view .walk aside {
+  width: auto;
+  flex: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 10px;
+  padding: 11px 14px;
+  overflow: visible;
+}
+.view .walk hr {
+  display: none;
+}
+.view .walk label {
+  font-size: 13px;
+  gap: 3px;
+}
+.view .walk input[type="text"],
+.view .walk select {
+  height: 38px;
+  font-size: 16px;
+  border-radius: 9px;
+}
+.view .walk input[type="color"] {
+  height: 38px;
+  border-radius: 9px;
+}
+.view .walk .row {
+  grid-template-columns: 1fr 44px;
+  gap: 6px;
+}
+.view .walk input[type="range"] {
+  height: 38px;
+}
+.view .walk .pb {
+  min-height: 42px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.view .chart {
+  left: 8px;
+  right: 8px;
+  width: auto;
+  bottom: 8px;
+  height: min(190px, 90%);
+}
+.view .chart select {
+  height: 32px;
+}
+.view .plot canvas {
+  touch-action: none;
+}
+.view .walk aside > :nth-child(5) {
+  order: 1;
+}
+.view .walk aside > :nth-child(6) {
+  order: 2;
+}
+.view .walk aside > :nth-child(7) {
+  order: 3;
+}
+.view .walk aside > :nth-child(10) {
+  order: 4;
+}
+.view .walk aside > :nth-child(1) {
+  order: 5;
+}
+.view .walk aside > :nth-child(2) {
+  order: 6;
+}
+.view .walk aside > :nth-child(3) {
+  order: 7;
+}
+.view .walk aside > :nth-child(9) {
+  order: 8;
+}
+/* emoji model */
+.view .rate {
+  padding: 14px 16px 20px;
+  gap: 13px;
+}
+.view .rate h3 {
+  font-size: 20px;
+}
+.view .score {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.view .score > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.view .stars {
+  font-size: 33px;
+}
+.view .num {
+  margin: 0;
+}
+.view .bars {
+  flex: none;
+}
+.view .bars div {
+  font-size: 13px;
+  grid-template-columns: 50px 1fr 38px;
+}
+.view .pal {
+  grid-template-columns: repeat(7, 1fr);
+}
+.view .pal button {
+  height: 46px;
+  font-size: 29px;
+}
+/* about */
+.bio {
+  padding: 22px 18px 26px;
+  background: var(--win);
+  min-height: 100%;
+}
+.bio .top {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.bio .top img {
+  margin: 0 auto;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.bio h2 {
+  font-size: 27px;
+  letter-spacing: -0.015em;
+  margin-top: 8px;
+}
+.bio .top p {
+  color: var(--soft);
+  font-size: 16px;
+}
+.bio h3 {
+  font-size: 20px;
+  margin: 22px 2px 8px;
+}
+.grp {
+  background: var(--content);
+  border-radius: 12px;
+  padding: 0 15px;
+}
+[data-mode="dark"] .grp {
+  background: #2c2c30;
+}
+.grp > * {
+  padding: 12px 0;
+  display: block;
+  width: 100%;
+}
+.grp > * + * {
+  border-top: 1px solid var(--line);
+}
+.grp b {
+  font-weight: 600;
+  font-size: 16px;
+}
+.grp p {
+  color: var(--soft);
+  margin-top: 2px;
+  font-size: 15px;
+}
+.grp a,
+.grp button {
+  color: var(--link);
+  font-size: 16px;
+}
+@media (max-width: 700px) {
+  #panel {
+    display: none;
+  }
+}

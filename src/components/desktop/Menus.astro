@@ -1,0 +1,91 @@
+---
+import type { Profile } from "../../lib/content";
+import type { Project } from "../../lib/projects";
+
+interface Props {
+  profile: Profile;
+  projects: Project[];
+  firstName: string;
+}
+
+const { profile, projects, firstName } = Astro.props;
+const source = "https://github.com/misterem/portfolio2";
+---
+
+<div class="menu" id="menu-logo">
+  <button class="it" data-open="about">About {firstName}</button>
+  <hr />
+  <button class="it" data-open="resume">Résumé</button>
+  <a class="it" href={source} target="_blank" rel="noopener">Source code for this site</a>
+</div>
+<div class="menu" id="menu-app">
+  <button class="it" data-open="finder">All projects</button>
+  <button class="it" data-close-all>Close all windows</button>
+</div>
+<div class="menu" id="menu-projects">
+  {
+    projects.map((p) => (
+      <button class="it" data-open={p.id}>
+        {p.name}
+      </button>
+    ))
+  }
+  <hr />
+  <button class="it" data-open="finder">Show all in Finder</button>
+</div>
+<div class="menu" id="menu-experience">
+  {
+    profile.experience.map((job) => (
+      <>
+        <div class="info">
+          <b>
+            {job.title}, {job.place}
+          </b>
+          <p>{job.dates}</p>
+          {job.points.map((point) => (
+            <p>{point}</p>
+          ))}
+        </div>
+        <hr />
+      </>
+    ))
+  }
+  <button class="it" data-open="resume">Open résumé</button>
+</div>
+<div class="menu" id="menu-education">
+  {
+    profile.education.map((school) => (
+      <div class="info">
+        <b>{school.place}</b>
+        {school.points.map((point) => (
+          <p>{point}</p>
+        ))}
+      </div>
+    ))
+  }
+</div>
+<div class="menu" id="menu-skills">
+  {
+    profile.skills.map(({ label, value }) => (
+      <div class="info">
+        <b>{label}</b>
+        <p>{value}</p>
+      </div>
+    ))
+  }
+</div>
+<div class="menu" id="menu-contact">
+  <a class="it" href={`mailto:${profile.email}`}>Email {firstName}</a>
+  {
+    profile.links.map(({ text, href }) => (
+      <a class="it" href={href} target="_blank" rel="noopener">
+        {text}
+      </a>
+    ))
+  }
+</div>
+<div class="menu" id="menu-control">
+  <button id="dark-mode" role="switch" aria-checked="false"
+    ><i></i><span>Dark mode: off</span></button
+  >
+</div>

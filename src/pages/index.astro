@@ -1,17 +1,47 @@
 ---
-import { SITE_CONTENT } from "@config";
-import Hero from "@components/Hero.astro";
-import Layout from "@layouts/Layout.astro";
-import Experience from "@components/Experience.astro";
-import Projects from "@components/Projects.astro";
-import About from "@components/About.astro";
+import AboutWindow from "@components/desktop/AboutWindow.astro";
+import DesktopIcons from "@components/desktop/DesktopIcons.astro";
+import Dock from "@components/desktop/Dock.astro";
+import FinderWindow from "@components/desktop/FinderWindow.astro";
+import MenuBar from "@components/desktop/MenuBar.astro";
+import Menus from "@components/desktop/Menus.astro";
+import Search from "@components/desktop/Search.astro";
+import PhoneAbout from "@components/phone/PhoneAbout.astro";
+import PhoneHome from "@components/phone/PhoneHome.astro";
+import PlainContent from "@components/shared/PlainContent.astro";
+import ProjectView from "@components/shared/ProjectView.astro";
+import ResumeView from "@components/shared/ResumeView.astro";
+import DesktopLayout from "@layouts/DesktopLayout.astro";
+import { getProfile, getProjects } from "@lib/content";
 
-import "../styles/global.css";
+export const prerender = true;
+
+const projects = await getProjects();
+const profile = await getProfile();
+const firstName = profile.name.split(" ")[0];
 ---
 
-<Layout>
-  <Hero {...SITE_CONTENT.hero} />
-  <Experience experience={SITE_CONTENT.experience} />
-  <Projects projects={SITE_CONTENT.projects} />
-  <About {...SITE_CONTENT.about} name={SITE_CONTENT.hero.name} />
-</Layout>
+<DesktopLayout>
+  <canvas id="wallpaper" aria-hidden="true"></canvas>
+
+  <div id="desktop">
+    <MenuBar />
+    <Menus {profile} {projects} {firstName} />
+    <DesktopIcons {projects} />
+    <main id="windows"></main>
+    <Search />
+    <Dock {profile} {firstName} />
+  </div>
+
+  <div id="phone">
+    <PhoneHome {profile} {projects} />
+  </div>
+
+  <PlainContent {profile} {projects} />
+
+  {projects.map((project) => <ProjectView {project} />)}
+  <ResumeView {profile} />
+  <AboutWindow {profile} {firstName} />
+  <FinderWindow {projects} />
+  <PhoneAbout {profile} {firstName} />
+</DesktopLayout>
