@@ -46,7 +46,11 @@ const personSchema = {
     <meta property="twitter:image" content={shareImage} />
 
     <link rel="canonical" href={canonicalURL} />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(personSchema)}
+    />
     <script is:inline>
       // Runs before the page is drawn, so dark mode never flashes.
       (() => {

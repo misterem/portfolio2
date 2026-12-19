@@ -8,10 +8,15 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { id, name, type, link, about, note, button, live, demo, pages } = project;
+const { id, name, type, link, about, note, button, live, demo, pages } =
+  project;
 
 const inBrowser = type === "website" || type === "web app";
-const label = !live ? "Preview" : type === "report" ? "Full report" : "Live site";
+const label = !live
+  ? "Preview"
+  : type === "report"
+    ? "Full report"
+    : "Live site";
 const pageImages = await Promise.all(
   pages.map((src) => getImage({ src, width: 1300 })),
 );
@@ -54,7 +59,12 @@ const pageImages = await Promise.all(
           <button role="tab" aria-selected="true" data-tab="demo">
             Try the model
           </button>
-          <button role="tab" aria-selected="false" tabindex="-1" data-tab="pages">
+          <button
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            data-tab="pages"
+          >
             Read the report
           </button>
         </div>
@@ -98,7 +108,13 @@ const pageImages = await Promise.all(
   <footer class="foot">
     <div><b>{name}</b><p>{about}</p></div>
     <span class="actions">
-      {project.run && <button class="pb" data-run={project.run}>Run it here</button>}
+      {
+        project.run && (
+          <button class="pb" data-run={project.run}>
+            Run it here
+          </button>
+        )
+      }
       {
         project.video && (
           <a class="pb" href={project.video} target="_blank" rel="noopener">

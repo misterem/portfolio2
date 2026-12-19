@@ -5,7 +5,10 @@ import { profileSchema, projectSchema } from "./lib/schema";
 export const collections = {
   // Files starting with _ are examples and never appear on the site.
   projects: defineCollection({
-    loader: glob({ pattern: ["*.yaml", "!_*.yaml"], base: "./src/content/projects" }),
+    loader: glob({
+      pattern: ["*.yaml", "!_*.yaml"],
+      base: "./src/content/projects",
+    }),
     schema: ({ image }) => projectSchema(image),
   }),
   profile: defineCollection({

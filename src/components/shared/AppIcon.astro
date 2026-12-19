@@ -18,9 +18,8 @@ let src = generic;
 if (typeof icon === "string") src = icon;
 else if (icon?.format === "svg") src = icon.src;
 else if (icon)
-  src = (
-    await getImage({ src: icon, width: 192, height: 192, fit: "cover" })
-  ).src;
+  src = (await getImage({ src: icon, width: 192, height: 192, fit: "cover" }))
+    .src;
 ---
 
 <span class:list={["art", { alias }]}

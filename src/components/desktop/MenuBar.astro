@@ -15,12 +15,26 @@ const titles = ["Projects", "Experience", "Education", "Skills", "Contact"];
     </svg>
   </button>
   <button class="app" data-menu="menu-app">Finder</button>
-  {titles.map((t) => <button data-menu={`menu-${t.toLowerCase()}`}>{t}</button>)}
+  {
+    titles.map((t) => (
+      <button data-menu={`menu-${t.toLowerCase()}`}>{t}</button>
+    ))
+  }
   <span class="gap"></span>
   <button id="search-button" aria-label="Search">
     <svg viewBox="0 0 16 16" aria-hidden="true">
-      <circle cx="6.5" cy="6.5" r="4.7" fill="none" stroke="#fff" stroke-width="1.7"></circle>
-      <path d="M10 10l4.500 4.500" stroke="#fff" stroke-width="1.9" stroke-linecap="round"></path>
+      <circle
+        cx="6.5"
+        cy="6.5"
+        r="4.7"
+        fill="none"
+        stroke="#fff"
+        stroke-width="1.7"></circle>
+      <path
+        d="M10 10l4.500 4.500"
+        stroke="#fff"
+        stroke-width="1.9"
+        stroke-linecap="round"></path>
     </svg>
   </button>
   <button data-menu="menu-control" aria-label="Control Center">

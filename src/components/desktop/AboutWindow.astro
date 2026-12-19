@@ -11,10 +11,20 @@ interface Props {
 const { profile, firstName } = Astro.props;
 ---
 
-<template id="view-about" data-name={`About ${firstName}`} data-app={`About ${firstName}`}>
+<template
+  id="view-about"
+  data-name={`About ${firstName}`}
+  data-app={`About ${firstName}`}
+>
   <header class="tb slim"><WindowButtons /></header>
   <div class="about">
-    <Image src={profile.photo} width={264} height={264} alt={profile.name} loading="eager" />
+    <Image
+      src={profile.photo}
+      width={264}
+      height={264}
+      alt={profile.name}
+      loading="eager"
+    />
     <h2>{profile.name}</h2>
     <p>{profile.headline}</p>
     <dl>

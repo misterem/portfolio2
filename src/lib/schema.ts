@@ -58,7 +58,12 @@ export const profileSchema = <I extends ZodTypeAny>(image: () => I) =>
       about: z.array(z.object({ label: text, value: text }).strict()),
       experience: z.array(
         z
-          .object({ title: text, place: text, dates: text, points: z.array(text) })
+          .object({
+            title: text,
+            place: text,
+            dates: text,
+            points: z.array(text),
+          })
           .strict(),
       ),
       education: z.array(

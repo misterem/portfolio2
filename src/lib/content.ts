@@ -6,7 +6,12 @@ export type Profile = CollectionEntry<"profile">["data"];
 export async function getProjects(): Promise<Project[]> {
   const entries = await getCollection("projects");
   return sortProjects(
-    entries.map(({ id, data }) => ({ id, data, name: data.name, order: data.order })),
+    entries.map(({ id, data }) => ({
+      id,
+      data,
+      name: data.name,
+      order: data.order,
+    })),
   ).map(({ id, data }) => toProject(id, data));
 }
 

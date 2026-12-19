@@ -15,7 +15,9 @@ const mail = `mailto:${profile.email}`;
 
 <nav id="dock" aria-label="Dock">
   <button class="dk" data-open="finder" aria-label="All projects">
-    <AppIcon icon={folderIcon} tile={false} /><span class="tip">All projects</span>
+    <AppIcon icon={folderIcon} tile={false} /><span class="tip"
+      >All projects</span
+    >
   </button>
   <button class="dk" data-open="about" aria-label={`About ${firstName}`}>
     <AppIcon icon={profile.photo} /><span class="tip">About {firstName}</span>
@@ -23,7 +25,13 @@ const mail = `mailto:${profile.email}`;
   <hr />
   {
     profile.links.map(({ text, href }) => (
-      <a class="dk" href={href} target="_blank" rel="noopener" aria-label={text}>
+      <a
+        class="dk"
+        href={href}
+        target="_blank"
+        rel="noopener"
+        aria-label={text}
+      >
         <AppIcon icon={linkIcon(href)} />
         <span class="tip">{text}</span>
       </a>

@@ -13,7 +13,8 @@
   --side: rgba(226, 228, 236, 0.72);
   --off: #cfcfd3;
   --raised: #fff;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   color-scheme: light;
 }
 [data-mode="dark"] {

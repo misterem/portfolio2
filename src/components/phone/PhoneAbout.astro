@@ -14,7 +14,13 @@ const { profile, firstName } = Astro.props;
   <div class="stage">
     <div class="bio">
       <div class="top">
-        <Image src={profile.photo} width={336} height={336} alt={profile.name} loading="eager" />
+        <Image
+          src={profile.photo}
+          width={336}
+          height={336}
+          alt={profile.name}
+          loading="eager"
+        />
         <h2>{profile.name}</h2>
         <p>{profile.headline} in {profile.location}</p>
       </div>

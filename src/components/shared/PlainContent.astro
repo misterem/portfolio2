@@ -60,6 +60,12 @@ const { profile, projects } = Astro.props;
   }
   <h2>Skills</h2>
   <ul>
-    {profile.skills.map(({ label, value }) => <li>{label}: {value}</li>)}
+    {
+      profile.skills.map(({ label, value }) => (
+        <li>
+          {label}: {value}
+        </li>
+      ))
+    }
   </ul>
 </div>

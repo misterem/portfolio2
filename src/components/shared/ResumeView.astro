@@ -13,7 +13,9 @@ const { profile } = Astro.props;
 <template id="view-resume" data-name="Résumé" data-app="Preview">
   <header class="tb">
     <WindowButtons />
-    <div class="name"><b>{profile.name} résumé</b><small>PDF document</small></div>
+    <div class="name">
+      <b>{profile.name} résumé</b><small>PDF document</small>
+    </div>
     <a class="go" href={profile.resume.file} target="_blank" rel="noopener"
       >Download<span class="phone-only"> résumé</span></a
     >
