@@ -112,8 +112,10 @@ export function openWindow(id: string) {
   wire(w);
   if (shape.height) addHandles(w, shape.minWidth ?? 400);
   if (isProject) w.cleanup = mountProjectView(el);
-  if (id === "finder")
+  if (id === "finder") {
     dock.querySelector('[data-open="finder"]')!.classList.add("on");
+    wireFolders(el);
+  }
 
   focusWindow(id);
   if (!calm())
@@ -175,6 +177,21 @@ function wire(w: Win) {
       move: (dx, dy) => moveTo(el, left + dx, topEdge + dy),
     });
   }
+}
+
+/** Finder's sidebar: show one folder, or all projects. */
+function wireFolders(el: HTMLElement) {
+  const folders = [...el.querySelectorAll<HTMLElement>("[data-folder]")];
+  for (const folder of folders)
+    folder.addEventListener("click", () => {
+      for (const f of folders)
+        f.setAttribute("aria-pressed", String(f === folder));
+      el.querySelector("section .name b")!.textContent =
+        folder.textContent!.trim();
+      for (const icon of el.querySelectorAll<HTMLElement>(".grid .ic"))
+        icon.hidden =
+          !!folder.dataset.folder && icon.dataset.in !== folder.dataset.folder;
+    });
 }
 
 /** Moves a window, keeping enough of its title bar on screen to grab. */
