@@ -249,11 +249,57 @@ export function mount(stage: HTMLElement): () => void {
   graphIn.addEventListener("change", drawChart);
   walkerIn.addEventListener("change", drawChart);
 
+  const zoomTo = (scale: number) =>
+    (view.scale = Math.max(0.1, Math.min(6, scale)));
+
+  // Two fingers zoom around the point between them. One finger pans, below.
+  const fingers = new Map<number, PointerEvent>();
+  let pinch: { spread: number; scale: number; at: number[] } | undefined;
+  let pinched = false;
+
+  /** Distance between the two fingers, and the point halfway, from the center. */
+  function measure() {
+    const [a, b] = [...fingers.values()];
+    const { left, top, width, height } = canvas.getBoundingClientRect();
+    return {
+      spread: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1,
+      x: (a.clientX + b.clientX) / 2 - left - width / 2,
+      y: (a.clientY + b.clientY) / 2 - top - height / 2,
+    };
+  }
+  canvas.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch" || !python) return;
+    if (e.isPrimary) fingers.clear();
+    fingers.set(e.pointerId, e);
+    if (fingers.size !== 2) return;
+    const { spread, x, y } = measure();
+    const at = [(x - view.x) / view.scale, (y - view.y) / view.scale];
+    pinch = { spread, scale: view.scale, at };
+    pinched = true;
+    draft = undefined;
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!fingers.has(e.pointerId)) return;
+    fingers.set(e.pointerId, e);
+    if (!pinch) return;
+    const { spread, x, y } = measure();
+    zoomTo((pinch.scale * spread) / pinch.spread);
+    view.x = x - pinch.at[0] * view.scale;
+    view.y = y - pinch.at[1] * view.scale;
+    paint();
+  });
+  for (const type of ["pointerup", "pointercancel"] as const)
+    canvas.addEventListener(type, (e) => {
+      fingers.delete(e.pointerId);
+      pinch = undefined;
+    });
+
   let origin = { x: 0, y: 0 };
   setPlacing(false);
   track(canvas, {
     start(e) {
       if (!python) return false;
+      pinched = false;
       if (placingWall) draft = [...toDrawing(e), ...toDrawing(e)];
       else {
         origin = { x: view.x, y: view.y };
@@ -262,6 +308,8 @@ export function mount(stage: HTMLElement): () => void {
       return true;
     },
     move(dx, dy, e) {
+      // After a pinch, the finger that is left must not make the drawing jump.
+      if (pinched) return;
       if (draft) draft.splice(2, 2, ...toDrawing(e));
       else {
         view.x = origin.x + dx;
@@ -278,17 +326,14 @@ export function mount(stage: HTMLElement): () => void {
         }
         setPlacing(false);
         paint();
-      } else canvas.style.cursor = "grab";
+      } else canvas.style.cursor = placingWall ? "crosshair" : "grab";
     },
   });
   canvas.addEventListener(
     "wheel",
     (e) => {
       e.preventDefault();
-      view.scale = Math.max(
-        0.1,
-        Math.min(6, view.scale * Math.exp(-e.deltaY * 0.002)),
-      );
+      zoomTo(view.scale * Math.exp(-e.deltaY * 0.002));
       paint();
     },
     { passive: false },

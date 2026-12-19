@@ -44,9 +44,18 @@ export function mountProjectView(root: HTMLElement): () => void {
     clear();
     stage.classList.remove("paper");
     const current = version;
-    const { mount } = await demos[demo as Demo]();
+    const loaded = await demos[demo as Demo]().catch(() => null);
     // The window may have closed, or switched tabs, while the demo loaded.
-    if (current === version) cleanup = mount(stage);
+    if (current !== version) return;
+    if (loaded) cleanup = loaded.mount(stage);
+    else {
+      const message = document.createElement("p");
+      message.className = "failed";
+      message.role = "status";
+      message.textContent =
+        "This demo could not load. Reload the page, or use the blue button.";
+      stage.append(message);
+    }
   }
 
   if (stage.dataset.src) stage.append(frame(stage.dataset.src, name));

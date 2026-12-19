@@ -23,6 +23,7 @@ const PROJECTS: Record<string, Shape> = {
   "random-walker": { width: 820, height: 625, minWidth: 520 },
 };
 const BAR = 28;
+const DOCK = 80; // height of the Dock and the gap below it
 const REACH = 90; // pixels of a window that always stay on screen
 
 interface Win {
@@ -148,6 +149,7 @@ function wire(w: Win) {
   const { el } = w;
   const button = (name: string) =>
     el.querySelector<HTMLElement>(`.lights .${name}`)!;
+  const fixedSize = w.id === "about";
   const zoom = () => {
     el.classList.toggle("max");
     bringBack(el);
@@ -159,11 +161,11 @@ function wire(w: Win) {
   button("x").addEventListener("click", () => closeWindow(w.id));
   button("m").addEventListener("click", () => minimize(w));
   button("z").addEventListener("click", zoom);
+  button("z").toggleAttribute("disabled", fixedSize);
 
   for (const bar of el.querySelectorAll<HTMLElement>(".tb, .finder > aside")) {
     bar.addEventListener("dblclick", (e) => {
-      if (!(e.target as Element).closest("button, a") && w.id !== "about")
-        zoom();
+      if (!(e.target as Element).closest("button, a") && !fixedSize) zoom();
     });
     let left = 0;
     let topEdge = 0;
@@ -194,10 +196,11 @@ function wireFolders(el: HTMLElement) {
     });
 }
 
-/** Moves a window, keeping enough of its title bar on screen to grab. */
+/** Moves a window, keeping enough of its title bar in view, above the Dock, to grab. */
 function moveTo(el: HTMLElement, x: number, y: number) {
+  const bar = el.querySelector<HTMLElement>(".tb")!.offsetHeight;
   el.style.left = `${clamp(x, REACH - el.offsetWidth, innerWidth - REACH)}px`;
-  el.style.top = `${clamp(y, BAR, innerHeight - 70)}px`;
+  el.style.top = `${clamp(y, BAR, innerHeight - DOCK - bar)}px`;
 }
 
 /** Returns a window to view after the browser got smaller. */

@@ -198,7 +198,8 @@
   top: 28px !important;
   width: 100vw !important;
   max-width: none;
-  height: calc(100vh - 28px);
+  /* From the menu bar to just above the Dock. */
+  height: calc(100vh - 112px) !important;
   max-height: none;
   border-radius: 0;
 }
@@ -240,6 +241,12 @@
 .lights:hover .z {
   background: #28c840;
 }
+.win .lights .z:disabled {
+  background: var(--off);
+}
+.lights .z:disabled svg {
+  visibility: hidden;
+}
 .lights svg {
   width: 12px;
   height: 12px;
@@ -277,6 +284,7 @@
   overflow: hidden;
 }
 .finder aside {
+  touch-action: none;
   width: 168px;
   flex: none;
   background: var(--side);
@@ -328,6 +336,8 @@
 
 /* About */
 .about {
+  min-height: 0;
+  overflow: auto;
   padding: 8px 34px 26px;
   text-align: center;
 }
