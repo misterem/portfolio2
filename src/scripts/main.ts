@@ -1,11 +1,10 @@
+import { initAddress } from "./address";
 import { initDock } from "./dock";
-import { isPhone } from "./layout";
 import { initMenus } from "./menus";
-import { closeScreen, initPhone, openScreen } from "./phone";
 import { initSearch } from "./search";
 import { initTheme, isDark, onThemeChange } from "./theme";
 import { drawWallpaper } from "./wallpaper";
-import { initWindows, openWindow } from "./windows";
+import { initWindows } from "./windows";
 
 const wallpaper = document.querySelector<HTMLCanvasElement>("#wallpaper")!;
 const paint = () => drawWallpaper(wallpaper, isDark());
@@ -34,5 +33,4 @@ initWindows();
 initMenus();
 initSearch();
 initDock();
-initPhone({ open: openScreen, back: closeScreen });
-if (!isPhone()) openWindow("about");
+initAddress();

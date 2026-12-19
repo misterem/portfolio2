@@ -20,6 +20,8 @@ const templateFor = (id: string) =>
     `#view-${CSS.escape(id)}-phone`,
   ) ?? document.querySelector<HTMLTemplateElement>(`#view-${CSS.escape(id)}`);
 
+/** What's open, bottom to top. */
+export const screenIds = () => stack.map((s) => s.id);
 export const topScreen = () => stack.at(-1)?.id ?? null;
 
 /** Rearranges a window's parts for a phone: the buttons move to the bottom. */
