@@ -1,7 +1,8 @@
 ---
-import type { SiteConfig } from "@types";
-
-type Props = Pick<SiteConfig, "author" | "socialLinks">;
+interface Props {
+  author: string;
+  socialLinks: { text: string; href: string }[];
+}
 
 const { author, socialLinks } = Astro.props;
 const currentYear = new Date().getFullYear();

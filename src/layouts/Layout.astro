@@ -3,6 +3,7 @@ import Header from "@components/Header.astro";
 import "@fontsource/be-vietnam-pro";
 import "@fontsource-variable/gabarito";
 import { SITE_CONFIG } from "@config";
+import { getProfile } from "@lib/content";
 import Footer from "@components/Footer.astro";
 
 const {
@@ -12,10 +13,10 @@ const {
   navLinks,
   lang,
   author,
-  socialLinks,
   socialImage,
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
 } = SITE_CONFIG;
+const { links: socialLinks } = await getProfile();
 
 const ogImgUrl = canonicalURL + socialImage;
 
