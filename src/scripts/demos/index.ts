@@ -5,10 +5,8 @@ export interface DemoModule {
   mount(stage: HTMLElement): () => void;
 }
 
-const empty = async (): Promise<DemoModule> => ({ mount: () => () => {} });
-
 /** Custom demos, loaded only when a project that uses them opens. */
 export const demos: Record<Demo, () => Promise<DemoModule>> = {
   "random-walker": () => import("./random-walker"),
-  "emoji-model": empty,
+  "emoji-model": () => import("./emoji-model"),
 };
