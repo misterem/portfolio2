@@ -1,6 +1,7 @@
 import { initDock } from "./dock";
 import { isPhone } from "./layout";
 import { initMenus } from "./menus";
+import { closeScreen, initPhone, openScreen } from "./phone";
 import { initSearch } from "./search";
 import { initTheme, isDark, onThemeChange } from "./theme";
 import { drawWallpaper } from "./wallpaper";
@@ -33,4 +34,5 @@ initWindows();
 initMenus();
 initSearch();
 initDock();
+initPhone({ open: openScreen, back: closeScreen });
 if (!isPhone()) openWindow("about");

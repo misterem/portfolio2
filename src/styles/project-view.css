@@ -259,8 +259,10 @@
   place-items: center;
   border-radius: 8px;
 }
-.pal button:hover {
-  background: var(--fill);
+@media (hover: hover) {
+  .pal button:hover {
+    background: var(--fill);
+  }
 }
 /* walker */
 .walk {
