@@ -1,3 +1,5 @@
+import { scale as screenScale } from "./scale";
+
 const SPREAD = 130; // how far from the mouse icons still grow, in pixels
 const GROWTH = 0.55;
 
@@ -8,12 +10,13 @@ export function initDock() {
 
   dock.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
+    const spread = SPREAD * screenScale();
     for (const icon of icons()) {
       const { left, width } = icon.getBoundingClientRect();
       const distance = Math.abs(e.clientX - left - width / 2);
       const scale =
-        distance < SPREAD
-          ? 1 + GROWTH * Math.cos(((distance / SPREAD) * Math.PI) / 2)
+        distance < spread
+          ? 1 + GROWTH * Math.cos(((distance / spread) * Math.PI) / 2)
           : 1;
       icon.style.setProperty("--s", String(scale));
     }

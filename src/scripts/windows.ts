@@ -1,7 +1,9 @@
 import { track } from "./drag";
 import { calm } from "./layout";
 import { mountProjectView } from "./project-view";
+import { scale } from "./scale";
 
+/** Sizes here are for a laptop, and grow with the screen. */
 interface Shape {
   width: number;
   height?: number;
@@ -133,16 +135,17 @@ export function openWindow(id: string) {
 
 function place(el: HTMLElement, shape: Shape) {
   const { innerWidth: W, innerHeight: H } = window;
-  const width = Math.min(W - 24, shape.width);
+  const s = scale();
+  const width = Math.min(W - 24 * s, shape.width * s);
   el.style.width = `${width}px`;
   if (shape.height)
-    el.style.height = `${Math.max(240, Math.min(H - 140, shape.height))}px`;
+    el.style.height = `${Math.max(240 * s, Math.min(H - 140 * s, shape.height * s))}px`;
   layer.append(el);
-  const step = (cascade++ % 5) * 24;
-  const x = shape.at ? W * shape.at[0] : (W - width) / 2 - 40 + step;
+  const step = (cascade++ % 5) * 24 * s;
+  const x = shape.at ? W * shape.at[0] : (W - width) / 2 - 40 * s + step;
   const y = shape.at ? H * shape.at[1] : H * 0.045 + step;
-  el.style.left = `${Math.round(Math.max(8, Math.min(x, W - width - (W > 1250 ? 116 : 8))))}px`;
-  el.style.top = `${Math.round(Math.max(36, Math.min(y, H - el.offsetHeight - 88)))}px`;
+  el.style.left = `${Math.round(Math.max(8 * s, Math.min(x, W - width - (W > 1250 * s ? 116 : 8) * s)))}px`;
+  el.style.top = `${Math.round(Math.max(36 * s, Math.min(y, H - el.offsetHeight - 88 * s)))}px`;
 }
 
 function wire(w: Win) {
@@ -199,8 +202,10 @@ function wireFolders(el: HTMLElement) {
 /** Moves a window, keeping enough of its title bar in view, above the Dock, to grab. */
 function moveTo(el: HTMLElement, x: number, y: number) {
   const bar = el.querySelector<HTMLElement>(".tb")!.offsetHeight;
-  el.style.left = `${clamp(x, REACH - el.offsetWidth, innerWidth - REACH)}px`;
-  el.style.top = `${clamp(y, BAR, innerHeight - DOCK - bar)}px`;
+  const s = scale();
+  const reach = REACH * s;
+  el.style.left = `${clamp(x, reach - el.offsetWidth, innerWidth - reach)}px`;
+  el.style.top = `${clamp(y, BAR * s, innerHeight - DOCK * s - bar)}px`;
 }
 
 /** Returns a window to view after the browser got smaller. */
@@ -211,18 +216,21 @@ function bringBack(el: HTMLElement) {
   moveTo(el, el.offsetLeft, el.offsetTop);
 }
 
-function addHandles(w: Win, minWidth: number) {
+function addHandles(w: Win, laptopMinWidth: number) {
   const { el } = w;
-  const minHeight = 240;
   for (const side of ["n", "s", "w", "e", "nw", "ne", "sw", "se"]) {
     const handle = document.createElement("div");
     handle.className = `rz ${side}`;
     el.append(handle);
     let from: DOMRect;
+    let minWidth = 0;
+    let minHeight = 0;
     track(handle, {
       start(e) {
         e.preventDefault();
         from = el.getBoundingClientRect();
+        minWidth = laptopMinWidth * scale();
+        minHeight = 240 * scale();
         el.style.maxWidth = el.style.maxHeight = "none";
         return true;
       },
@@ -242,7 +250,7 @@ function addHandles(w: Win, minWidth: number) {
         if (side.includes("n")) {
           height = Math.max(
             minHeight,
-            Math.min(from.bottom - BAR, from.height - dy),
+            Math.min(from.bottom - BAR * scale(), from.height - dy),
           );
           y = from.bottom - height;
         }
@@ -351,7 +359,17 @@ export function initWindows() {
     }),
   );
 
+  let last = scale();
   window.addEventListener("resize", () => {
-    for (const w of open.values()) bringBack(w.el);
+    const change = scale() / last;
+    last = scale();
+    for (const { el } of open.values()) {
+      if (change !== 1) {
+        for (const side of ["left", "top", "width", "height"] as const)
+          if (el.style[side])
+            el.style[side] = `${parseFloat(el.style[side]) * change}px`;
+      }
+      bringBack(el);
+    }
   });
 }

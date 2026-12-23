@@ -52,7 +52,7 @@ const personSchema = {
       set:html={JSON.stringify(personSchema)}
     />
     <script is:inline>
-      // Runs before the page is drawn, so dark mode never flashes.
+      // Runs before the page is drawn, so dark mode and sizes never flash.
       (() => {
         const root = document.documentElement;
         root.classList.add("js");
@@ -62,6 +62,12 @@ const personSchema = {
         } catch {}
         const dark = matchMedia("(prefers-color-scheme: dark)").matches;
         root.dataset.mode = saved ?? (dark ? "dark" : "light");
+        // The browser's zoom from last time, if it is still the same. See scripts/scale.ts.
+        try {
+          const { zoom, ratio } = JSON.parse(localStorage.getItem("zoom"));
+          if (ratio === devicePixelRatio)
+            root.style.setProperty("--zoom", zoom);
+        } catch {}
       })();
     </script>
   </head>

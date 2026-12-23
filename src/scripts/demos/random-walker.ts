@@ -1,5 +1,6 @@
 import { track } from "../drag";
 import { calm, isPhone } from "../layout";
+import { scale } from "../scale";
 import { loadPython, type Kind, type WalkerPython } from "./python/load";
 
 interface Walk {
@@ -76,7 +77,7 @@ export function mount(stage: HTMLElement): () => void {
 
   const walks: Walk[] = [];
   const walls: number[][] = [];
-  const view = { x: 0, y: 0, scale: isPhone() ? 0.75 : 1 };
+  const view = { x: 0, y: 0, scale: isPhone() ? 0.75 : scale() };
   let python: WalkerPython | undefined;
   let placingWall = false;
   let draft: number[] | undefined;
@@ -101,9 +102,10 @@ export function mount(stage: HTMLElement): () => void {
   }
 
   function paint() {
+    const s = scale();
     c.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
     c.strokeStyle = INK;
-    c.lineWidth = 1;
+    c.lineWidth = s;
     c.beginPath();
     const [x0, y0, up, right] = [
       toScreenX(0),
@@ -114,22 +116,22 @@ export function mount(stage: HTMLElement): () => void {
     c.moveTo(x0, up);
     c.lineTo(x0, y0);
     c.lineTo(right, y0);
-    c.moveTo(x0 - 3.5, up + 8);
+    c.moveTo(x0 - 3.5 * s, up + 8 * s);
     c.lineTo(x0, up);
-    c.lineTo(x0 + 3.5, up + 8);
-    c.moveTo(right - 8, y0 - 3.5);
+    c.lineTo(x0 + 3.5 * s, up + 8 * s);
+    c.moveTo(right - 8 * s, y0 - 3.5 * s);
     c.lineTo(right, y0);
-    c.lineTo(right - 8, y0 + 3.5);
+    c.lineTo(right - 8 * s, y0 + 3.5 * s);
     c.stroke();
 
-    c.lineWidth = 3;
+    c.lineWidth = 3 * s;
     for (const wall of draft ? [...walls, draft] : walls) {
       c.beginPath();
       line(wall);
       c.stroke();
     }
 
-    c.lineWidth = 1.2;
+    c.lineWidth = 1.2 * s;
     c.lineJoin = "round";
     for (const walk of walks) {
       c.strokeStyle = walk.color;
@@ -151,8 +153,9 @@ export function mount(stage: HTMLElement): () => void {
     const target = chart.querySelector("canvas")!;
     fit(target);
     const g = target.getContext("2d")!;
-    const w = target.clientWidth;
-    const h = target.clientHeight;
+    g.scale(scale(), scale());
+    const w = target.clientWidth / scale();
+    const h = target.clientHeight / scale();
     const series = python.stats(+walkerIn.value)[graphIn.selectedIndex];
     const most = series.flat().reduce((a, b) => Math.max(a, b), 1);
     const last = series[0].length - 1 || 1;

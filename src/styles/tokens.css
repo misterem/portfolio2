@@ -39,7 +39,13 @@
 [hidden] {
   display: none !important;
 }
+/*
+ * Screen size: 16px up to a laptop, then growing with the browser window. All other
+ * pixel sizes in these files follow it (see astro.config.mjs). --zoom is set in
+ * src/scripts/scale.ts.
+ */
 html {
+  font-size: clamp(16px, min(1vw, 1.882vh) * var(--zoom, 1), 48px);
   background: #3a3470;
 }
 [data-mode="dark"] {

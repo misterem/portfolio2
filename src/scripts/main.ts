@@ -1,6 +1,7 @@
 import { initAddress } from "./address";
 import { initDock } from "./dock";
 import { initMenus } from "./menus";
+import { initScale } from "./scale";
 import { initSearch } from "./search";
 import { initTheme, isDark, onThemeChange } from "./theme";
 import { drawWallpaper } from "./wallpaper";
@@ -28,6 +29,7 @@ function tick() {
 }
 tick();
 
+initScale();
 initTheme();
 initWindows();
 initMenus();
